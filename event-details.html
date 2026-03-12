@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>📝 Event Details</h2>
+    <div id="eventDetails"></div>
+
+    <h3>🔄 Update Event</h3>
+    <input type="text" id="updateName" placeholder="New Event Name">
+    <input type="date" id="updateDate">
+    <textarea id="updateDesc" placeholder="Update Reason/Description"></textarea>
+    <button onclick="updateEvent()">Update</button>
+    <button onclick="deleteEvent()">Delete</button>
+    <button id="backBtn" onclick="window.location.href='add-event.html'">⬅ Back</button>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

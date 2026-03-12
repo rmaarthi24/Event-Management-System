@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>See Events</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>📅 All Events</h2>
+    <div id="allEvents" class="event-list"></div>
+    <button id="backBtn" onclick="window.location.href='index.html'">⬅ Back to Home</button>
+  </div>
+  <script>
+    const allEvents = JSON.parse(localStorage.getItem("events")) || [];
+    const eventContainer = document.getElementById("allEvents");
+    const today = new Date().toISOString().split("T")[0];
+    allEvents.forEach(event => {
+      if (event.date >= today) {
+        const div = document.createElement("div");
+        div.className = "event-item";
+        div.innerHTML = `
+          <strong>${event.name}</strong><br>
+          Date: ${event.date}<br>
+          ${event.description}
+        `;
+        eventContainer.appendChild(div);
+      }
+    });
+  </script>
+</body>
+</html>
+
